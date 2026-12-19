@@ -55,6 +55,9 @@
 \begin{document}
 \normalsize
 \thispagestyle{firstpage}
+\begingroup
+\setlength{\parskip}{0.25em}
+\linespread{0.96}\selectfont
 {\small\bfseries\color{muted} RESEARCH STATEMENT\par}
 \vspace{0.35em}
 {\LARGE\bfseries\color{heading} From Predictive Biological Modeling\\
@@ -85,11 +88,14 @@ My previous work has addressed complementary aspects of therapeutic prediction. 
 
 In \textbf{DrugAgent}~\cite{drugagent}, I integrated machine learning predictions, knowledge graphs, and biomedical literature to assess drug--target interactions under incomplete or conflicting evidence. This work motivated my interest in deciding when evidence is insufficient to support a scientific conclusion. A review of AI across the drug-discovery pipeline~\cite{aireview} further connected these questions to the validation demands of therapeutic development. In \textbf{PerturbRx}, I moved from predicting responses using static molecular features toward learning the drug-induced change in cellular state itself. Together, these projects led to three preliminary findings that shape my current research program.
 
-\clearpage
+\par
+\endgroup
+\ifdim\pagetotal>0.55\textheight\clearpage\fi
 \section*{Preliminary findings}
 \noindent
 \begin{minipage}[t]{0.53\textwidth}
 \vspace{0pt}
+\raggedright
 \textbf{Does learning drug responses in cell lines improve patient response prediction?}
 I developed PerturbRx~\cite{perturbrx} to transfer drug- and dose-dependent responses learned from Tahoe-100M~\cite{tahoe} to patients. In 25 of 27 cohorts, predicted transcriptional changes better matched observed changes than the average response of other patients receiving the same drug. However, freezing the transition network at random initialization reduced patient outcome prediction AUROC only from 0.726 to 0.715 (Fig.~1A). This suggests that accuracy alone cannot establish whether a model has learned biologically meaningful drug responses, a concern also raised in genetic perturbation studies~\cite{systema}.
 
@@ -116,7 +122,7 @@ These findings motivate three connected research aims (Fig.~2): determine which 
 {\small\raggedright\textbf{Figure 2.} Proposed framework. Identifiability, representation learning, and selective transfer to patients.\par}
 \end{minipage}
 
-\Needspace{7\baselineskip}
+\Needspace{12\baselineskip}
 \section*{Proposed research}
 
 \subsection*{Aim 1. Identifiability: which drug responses can we identify from single-cell data?}
@@ -147,6 +153,7 @@ In my preliminary analysis, I compared the representations learned by PerturbRx 
 
 I plan to compare models independently trained on Tahoe-100M and sci-Plex under matched experimental conditions. Using the same pathway-level measures, I will examine whether these models agree on how drug responses vary across cells. One example is DNA replication in response to DNA-targeting drugs. The main question is whether narrower identification intervals predict greater agreement across models, even for responses of similar strength and reproducibility across experiments.
 
+\Needspace{8\baselineskip}
 My next goal is to develop representations that separate three components of drug responses: shared drug- and dose-dependent effects, cell-line-specific deviations, and cell-to-cell variation within each cell line. The first two can be estimated from population-level responses relative to a common reference. The identification intervals from Aim~1 constrain the third. During training, I will supplement the prediction loss with a penalty for disagreement across models in predicted response heterogeneity, giving greater weight to responses with narrower scale-normalized intervals.
 
 Using held-out data, I plan to assess whether these representations preserve pathway responses, dose dependence, and similarities between drugs with shared mechanisms. I will compare their performance against unconstrained alignment and training without identification intervals. Drug--target knowledge and genetic perturbations can supply additional biological constraints on candidate mechanisms. I will evaluate generalization under strict holdouts of drugs, cell types, and eventually combinations and treatment sequences. 
@@ -166,7 +173,7 @@ A longer-term extension will address context-dependent response mechanisms in tu
 
 \textbf{Risks and alternatives.} If identification intervals remain wide, I will group similar cell states or examine responses at the pathway level. Experimental reproducibility offers an alternative basis for weighting responses if interval width does not predict model agreement. Aim 3 can proceed using PerturbRx even if representations from Aim 2 do not improve prediction. Even without gains in clinical outcome prediction, paired profiles allow me to assess which molecular responses are preserved in patients.
 
-\clearpage
+\Needspace{12\baselineskip}
 \section*{Long-term research program}
 
 \textbf{Five-year goal: establish an independent computational discovery program.} I aim to build a research program centered on mechanism-aware modeling of cancer treatment response. The first priority is to establish which aspects of cellular drug response can be identified, represented consistently, and transferred across experimental models and patient tumors. I will extend these methods to genetic perturbations, treatment adaptation, and spatial tumor microenvironments, with sustained collaborations in experimental cancer biology to validate hypotheses and refine models. I also want to develop evidence-aware systems that distinguish competing explanations, flag insufficient support, and prioritize experiments that could resolve uncertainty, building on DrugAgent.
