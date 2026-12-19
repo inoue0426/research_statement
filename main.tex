@@ -1,6 +1,6 @@
 \documentclass[11pt,letterpaper]{article}
 
-\usepackage[margin=0.88in]{geometry}
+\usepackage[letterpaper,left=0.82in,right=0.82in,top=0.77in,bottom=0.80in]{geometry}
 
 \usepackage[T1]{fontenc}
 \usepackage{newtxtext,newtxmath}
@@ -8,17 +8,37 @@
 
 \usepackage{graphicx}
 \usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{multicol}
 \usepackage[hidelinks]{hyperref}
+\definecolor{heading}{HTML}{203B50}
+\definecolor{rulegray}{HTML}{C4CFD6}
+\definecolor{muted}{HTML}{52616B}
+\hypersetup{pdftitle={Research Statement: From Predictive Biological Modeling to Mechanism-Guided Therapeutic Discovery},pdfauthor={Yoshitaka Inoue}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted} Yoshitaka Inoue}
+\fancyhead[R]{\small\color{muted} Research Statement}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyfoot[C]{\small\color{muted}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
 
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.48em}
-\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\setlength{\parskip}{0.42em}
+\titleformat{\section}{\large\bfseries\color{heading}}{}{0pt}{}
 \titlespacing*{\section}{0pt}{1em}{0.32em}
-\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{heading}}{}{0pt}{}
 \titlespacing*{\subsection}{0pt}{0.8em}{0.2em}
 
 \raggedbottom
-\pagestyle{plain}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\emergencystretch}{1em}
 
 \makeatletter
 \newcounter{refc}
@@ -34,16 +54,18 @@
 \makeatother
 \begin{document}
 \normalsize
-\begin{center}
-{\LARGE\bfseries Research Statement\par}
-\vspace{0.3em}
-{\large\bfseries From Predictive Biological Modeling to Mechanism-Guided Therapeutic Discovery\par}
+\thispagestyle{firstpage}
+{\small\bfseries\color{muted} RESEARCH STATEMENT\par}
+\vspace{0.35em}
+{\LARGE\bfseries\color{heading} From Predictive Biological Modeling\\
+to Mechanism-Guided Therapeutic Discovery\par}
 \vspace{0.5em}
-{\large Yoshitaka Inoue\par}
+{\large\bfseries Yoshitaka Inoue}\hfill {\small December 2026}\\
 PhD Candidate, University of Minnesota \enspace $\cdot$ \enspace Predoctoral Fellow, NIH\\
-\href{https://inoue0426.github.io/}{inoue0426.github.io}\\
-{\small Last updated: December 2026}
-\end{center}
+{\small\href{https://inoue0426.github.io/}{inoue0426.github.io}}
+\par\vspace{0.45em}
+{\color{rulegray}\hrule height 0.6pt}
+\vspace{0.25em}
 
 \section*{Research vision}
 
@@ -57,14 +79,16 @@ Single-cell perturbation experiments measure how drugs change cellular states. M
 
 My current research focuses on the question of when cellular drug responses transfer to patients. My central hypothesis is that drug responses that are \textbf{identifiable from perturbation data and consistently represented across ML models} are more likely to transfer to patients. I plan to develop representation learning methods that prioritize these responses and use pretreatment tumor data to predict when transfer is reliable. I will test whether the predicted molecular responses are observed during treatment and whether incorporating them improves clinical outcome prediction.
 
-\section*{Research foundations and preliminary findings}
+\section*{Research foundations}
 
 My previous work has addressed complementary aspects of therapeutic prediction. In \textbf{BiGCN}~\cite{bigcn}, I modeled cell--gene relationships for single-cell transcriptome imputation. In \textbf{GraphPINE}~\cite{graphpine} and \textbf{drGT}~\cite{drgt}, I used graph-based representations to predict drug response and identify response-associated genes and pathways. These studies showed how biological structure can organize predictive models, while emphasizing that attribution alone is not a causal explanation. My contributions to \textbf{CellMinerCDB v2.2}~\cite{cellminer} highlighted the importance of measurement and assay differences when comparing data across experiments.
 
 In \textbf{DrugAgent}~\cite{drugagent}, I integrated machine learning predictions, knowledge graphs, and biomedical literature to assess drug--target interactions under incomplete or conflicting evidence. This work motivated my interest in deciding when evidence is insufficient to support a scientific conclusion. A review of AI across the drug-discovery pipeline~\cite{aireview} further connected these questions to the validation demands of therapeutic development. In \textbf{PerturbRx}, I moved from predicting responses using static molecular features toward learning the drug-induced change in cellular state itself. Together, these projects led to three preliminary findings that shape my current research program.
 
+\clearpage
+\section*{Preliminary findings}
 \noindent
-\begin{minipage}[t]{0.58\textwidth}
+\begin{minipage}[t]{0.53\textwidth}
 \vspace{0pt}
 \textbf{Does learning drug responses in cell lines improve patient response prediction?}
 I developed PerturbRx~\cite{perturbrx} to transfer drug- and dose-dependent responses learned from Tahoe-100M~\cite{tahoe} to patients. In 25 of 27 cohorts, predicted transcriptional changes better matched observed changes than the average response of other patients receiving the same drug. However, freezing the transition network at random initialization reduced patient outcome prediction AUROC only from 0.726 to 0.715 (Fig.~1A). This suggests that accuracy alone cannot establish whether a model has learned biologically meaningful drug responses, a concern also raised in genetic perturbation studies~\cite{systema}.
@@ -74,7 +98,7 @@ I developed PerturbRx~\cite{perturbrx} to transfer drug- and dose-dependent resp
 \noindent\textbf{Do cell lines with similar pretreatment gene expression respond similarly to drugs?} Using responses from the five most similar cell lines increased MSE by 14.8\% over drug-mean predictions (Fig.~1C). This motivated me to develop drug-specific similarity metrics to guide transfer across cell lines and patients.
 \end{minipage}
 \hfill
-\begin{minipage}[t]{0.40\textwidth}
+\begin{minipage}[t]{0.45\textwidth}
 \vspace{0pt}
 \centering
 \includegraphics[width=\linewidth]{ewsf_three_findings_compact.pdf}
@@ -84,14 +108,19 @@ I developed PerturbRx~\cite{perturbrx} to transfer drug- and dose-dependent resp
 
 These findings motivate three connected research aims (Fig.~2): determine which responses are identifiable, learn representations that preserve those responses, and establish when they transfer to patients. The aims are an initial research program, not a claim that an identifiable molecular response is necessarily a causal mechanism.
 
-{\centering
-\includegraphics[width=\linewidth]{drug_dynamics_revised.pdf}\par}
-\noindent\textbf{Figure 2.} Proposed framework. Identifiability, representation learning, and selective transfer to patients.\par
+\par\noindent
+\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=\linewidth]{drug_dynamics_revised.pdf}\par
+\vspace{0.2em}
+{\small\raggedright\textbf{Figure 2.} Proposed framework. Identifiability, representation learning, and selective transfer to patients.\par}
+\end{minipage}
 
+\Needspace{7\baselineskip}
 \section*{Proposed research}
 
 \subsection*{Aim 1. Identifiability: which drug responses can we identify from single-cell data?}
-\textit{Hypothesis:} Additional measurements of cellular dynamics can narrow the range of individual drug responses consistent with the observed distributions.
+\textbf{Hypothesis:} Additional measurements of cellular dynamics can narrow the range of individual drug responses consistent with the observed distributions.
 
 Single-cell perturbation experiments typically measure control and drug-treated cells separately. Comparing their gene expression distributions reveals population-level changes. However, identical distributions can arise when no cells respond or when some cells increase gene expression while others decrease it. This makes it difficult to determine how many cells respond to treatment and to what extent.
 
@@ -112,7 +141,7 @@ MIX-Seq~\cite{mixseq} measures drug responses at multiple time points. I want to
 I plan to validate these bounds using semi-synthetic data with known drug responses. My goal is to determine which drug responses can be identified from existing data and which require additional measurements. Over time, I aim to extend these constraints to time- and dose-dependent stochastic cellular dynamics, using RNA velocity and vector-field models~\cite{velocity,dynamo} as imperfect directional measurements rather than as complete causal models.
 
 \subsection*{Aim 2. Representation: how should we represent drug responses?}
-\textit{Hypothesis:} Responses with narrower identification intervals are more consistently represented across models and datasets.
+\textbf{Hypothesis:} Responses with narrower identification intervals are more consistently represented across models and datasets.
 
 In my preliminary analysis, I compared the representations learned by PerturbRx and CellGemma~\cite{cellgemma}, a perturbation foundation model. Despite architectural differences, their representations were similar on TCGA, with a linear centered kernel alignment (CKA) of 0.77. After regressing out patient embeddings and drug identities from both representations, CKA dropped to 0.37. This suggests that shared inputs may explain part of the similarity between the two models.
 
@@ -123,7 +152,7 @@ My next goal is to develop representations that separate three components of dru
 Using held-out data, I plan to assess whether these representations preserve pathway responses, dose dependence, and similarities between drugs with shared mechanisms. I will compare their performance against unconstrained alignment and training without identification intervals. Drug--target knowledge and genetic perturbations can supply additional biological constraints on candidate mechanisms. I will evaluate generalization under strict holdouts of drugs, cell types, and eventually combinations and treatment sequences. 
 
 \subsection*{Aim 3. Transfer: when do cellular drug responses transfer to patients?}
-\textit{Hypothesis:} Accounting for patient-specific differences improves prediction over the average drug response when cellular responses are well identified and consistently represented across models.
+\textbf{Hypothesis:} Accounting for patient-specific differences improves prediction over the average drug response when cellular responses are well identified and consistently represented across models.
 
 Drug responses learned from cell lines may not generalize to patients because of differences in molecular profiles and the tumor microenvironment~\cite{celligner}. Using paired pre- and on-treatment profiles, I want to know which molecular responses are preserved and how they vary with tumor characteristics. For example, do DNA-targeting drugs suppress replication more strongly in tumors with higher pretreatment cell-cycle activity? A separate question is whether learning these responses improves clinical outcome prediction.
 
@@ -137,6 +166,7 @@ A longer-term extension will address context-dependent response mechanisms in tu
 
 \textbf{Risks and alternatives.} If identification intervals remain wide, I will group similar cell states or examine responses at the pathway level. Experimental reproducibility offers an alternative basis for weighting responses if interval width does not predict model agreement. Aim 3 can proceed using PerturbRx even if representations from Aim 2 do not improve prediction. Even without gains in clinical outcome prediction, paired profiles allow me to assess which molecular responses are preserved in patients.
 
+\clearpage
 \section*{Long-term research program}
 
 \textbf{Five-year goal: establish an independent computational discovery program.} I aim to build a research program centered on mechanism-aware modeling of cancer treatment response. The first priority is to establish which aspects of cellular drug response can be identified, represented consistently, and transferred across experimental models and patient tumors. I will extend these methods to genetic perturbations, treatment adaptation, and spatial tumor microenvironments, with sustained collaborations in experimental cancer biology to validate hypotheses and refine models. I also want to develop evidence-aware systems that distinguish competing explanations, flag insufficient support, and prioritize experiments that could resolve uncertainty, building on DrugAgent.
@@ -147,31 +177,35 @@ My aspiration is to develop new machine learning methods when biological questio
 
 \section*{References}
 \begingroup
-\footnotesize
+\small
+\setlength{\columnsep}{0.26in}
+\setlength{\parskip}{2pt}
+\begin{multicols}{2}
+\raggedright
 \noindent
-\refitem{genesis}Conci R et al. \emph{bioRxiv}:2026.10.30.763081 (2026).
-\refitem{bigcn}Inoue Y et al. \emph{bioRxiv}:2024.04.05.588342 (2024).
-\refitem{graphpine}Inoue Y et al. \emph{ICLR Workshop on Machine Learning for Genomics Explorations} (2025).
-\refitem{drgt}Inoue Y et al. \emph{BMC Bioinformatics} 27:204 (2026).
-\refitem{cellminer}Elloumi F et al. \emph{Nucleic Acids Res} 54:D1345--D1354 (2026).
-\refitem{drugagent}Inoue Y et al. \emph{arXiv}:2408.13378 (2026).
-\refitem{aireview}Inoue Y et al. \emph{Health Data Science} (2026).
-\refitem{perturbrx}Inoue Y et al. \emph{arXiv}:2608.21349 (2026).
-\refitem{tahoe}Zhang J et al. \emph{Cell} 189:5945--5961.e8 (2026).
-\refitem{systema}Viñas Torné R et al. \emph{Nat Biotechnol} 44:1050--1059 (2026).
-\refitem{scfoundation}Hao M et al. \emph{Nat Methods} 21:1481--1491 (2024).
-\refitem{fan2010}Fan Y, Park SS. \emph{Econometric Theory} 26:931--951 (2010).
-\refitem{wang2026}Wang B. \emph{SSRN}:7368638 (2026).
-\refitem{taniyama}Taniyama D et al. \emph{bioRxiv}:2026.10.01.755884 (2026).
-\refitem{sciplex}Srivatsan SR et al. \emph{Science} 367:45--51 (2020).
-\refitem{mixseq}McFarland JM et al. \emph{Nat Commun} 11:4296 (2020).
-\refitem{scifate}Cao J et al. \emph{Nat Biotechnol} 38:980--988 (2020).
-\refitem{oren2021}Oren Y et al. \emph{Nature} 596:576--582 (2021).
-\refitem{velocity}La Manno G et al. \emph{Nature} 560:494--498 (2018).
-\refitem{dynamo}Qiu X et al. \emph{Cell} 185:690--711.e45 (2022).
-\refitem{cellgemma}Wang E et al. \emph{Technical Report, Google DeepMind} (2026).
-\refitem{celligner}Warren A et al. \emph{Nat Commun} 12:22 (2021).
-\refitem{transportability}Bareinboim E, Pearl J. \emph{PNAS} 113:7345--7352 (2016).
-\par
+\refitem{genesis}Conci R et al. \emph{bioRxiv}:2026.10.30.763081 (2026).\par
+\refitem{bigcn}Inoue Y et al. \emph{bioRxiv}:2024.04.05.588342 (2024).\par
+\refitem{graphpine}Inoue Y et al. \emph{ICLR Workshop on Machine Learning for Genomics Explorations} (2025).\par
+\refitem{drgt}Inoue Y et al. \emph{BMC Bioinformatics} 27:204 (2026).\par
+\refitem{cellminer}Elloumi F et al. \emph{Nucleic Acids Res} 54:D1345--D1354 (2026).\par
+\refitem{drugagent}Inoue Y et al. \emph{arXiv}:2408.13378 (2026).\par
+\refitem{aireview}Inoue Y et al. \emph{Health Data Science} (2026).\par
+\refitem{perturbrx}Inoue Y et al. \emph{arXiv}:2608.21349 (2026).\par
+\refitem{tahoe}Zhang J et al. \emph{Cell} 189:5945--5961.e8 (2026).\par
+\refitem{systema}Viñas Torné R et al. \emph{Nat Biotechnol} 44:1050--1059 (2026).\par
+\refitem{scfoundation}Hao M et al. \emph{Nat Methods} 21:1481--1491 (2024).\par
+\refitem{fan2010}Fan Y, Park SS. \emph{Econometric Theory} 26:931--951 (2010).\par
+\refitem{wang2026}Wang B. \emph{SSRN}:7368638 (2026).\par
+\refitem{taniyama}Taniyama D et al. \emph{bioRxiv}:2026.10.01.755884 (2026).\par
+\refitem{sciplex}Srivatsan SR et al. \emph{Science} 367:45--51 (2020).\par
+\refitem{mixseq}McFarland JM et al. \emph{Nat Commun} 11:4296 (2020).\par
+\refitem{scifate}Cao J et al. \emph{Nat Biotechnol} 38:980--988 (2020).\par
+\refitem{oren2021}Oren Y et al. \emph{Nature} 596:576--582 (2021).\par
+\refitem{velocity}La Manno G et al. \emph{Nature} 560:494--498 (2018).\par
+\refitem{dynamo}Qiu X et al. \emph{Cell} 185:690--711.e45 (2022).\par
+\refitem{cellgemma}Wang E et al. \emph{Technical Report, Google DeepMind} (2026).\par
+\refitem{celligner}Warren A et al. \emph{Nat Commun} 12:22 (2021).\par
+\refitem{transportability}Bareinboim E, Pearl J. \emph{PNAS} 113:7345--7352 (2016).\par
+\end{multicols}
 \endgroup
 \end{document}
