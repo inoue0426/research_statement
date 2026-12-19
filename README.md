@@ -6,9 +6,9 @@ Public research statement for **Yoshitaka Inoue**.
 
 ## Research vision
 
-**When Do Cellular Drug Responses Transfer to Patients?**
+**From Predictive Biological Modeling to Mechanism-Guided Therapeutic Discovery**
 
-*Identifiability and Representation Learning from Single-Cell Perturbation Data*
+I develop machine learning methods to understand biological responses to interventions: what mechanisms can be supported by the available data, how responses can be represented consistently, and when they transfer across biological contexts. The current focus is cancer drug response and transfer from single-cell perturbation data to patients.
 
 My central hypothesis is that drug responses that are identifiable from perturbation data and consistently represented across machine learning models are more likely to transfer to patients. I aim to develop representation learning methods that prioritize these responses and predict when transfer is reliable from pretreatment tumor profiles.
 
@@ -22,7 +22,10 @@ Published version: <https://inoue0426.github.io/research_statement/>
 2. **Representation:** Learn response representations that are consistent across models and datasets, using identification intervals to constrain predicted response heterogeneity.
 3. **Transfer:** Determine when cellular drug responses transfer to patients and when individual predictions should be adjusted toward the average drug response.
 
-My long-term goal is to develop computational models that reliably predict patient responses from cellular perturbation data and use them to prioritize drug candidates, identify patients likely to benefit from treatment, and guide clinical trial design.
+## Long-term research program
+
+- **Five years:** Establish an independent computational discovery program in mechanism-aware cancer drug-response modeling, extending the three aims to genetic perturbations, cellular dynamics and spatial tumor microenvironments with experimental collaborators.
+- **Ten years:** Lead an interdisciplinary program connecting machine learning, computational biology, experimental cancer biology and therapeutic discovery, translating testable mechanistic hypotheses into better treatment strategies and new therapeutic candidates.
 
 ## Selected work
 
