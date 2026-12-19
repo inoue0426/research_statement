@@ -1,98 +1,192 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,letterpaper]{article}
 
-\usepackage[margin=0.82in]{geometry}
+\usepackage[margin=1in]{geometry}
+
+\usepackage{wrapfig}
+
+\usepackage[T1]{fontenc}
 \usepackage{newtxtext,newtxmath}
 \usepackage{microtype}
-\usepackage{enumitem}
+
+\usepackage{graphicx}
 \usepackage{titlesec}
-\usepackage[colorlinks=true,allcolors=blue]{hyperref}
-\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
 
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.55em}
-\titleformat{\section}{\large\bfseries}{}{0em}{}
-\titlespacing*{\section}{0pt}{1.0em}{0.35em}
+\setlength{\parskip}{2pt}
 
+\raggedbottom
+\pagestyle{empty}
+
+\makeatletter
+\newcounter{refc}
+\newcommand{\refitem}[1]{%
+  \refstepcounter{refc}%
+  \if@filesw
+    \immediate\write\@auxout{%
+      \string\bibcite{#1}{\arabic{refc}}%
+    }%
+  \fi
+  \ \hypertarget{cite.#1}{[\arabic{refc}]}~%
+}
+\makeatother
 \begin{document}
-
+\normalsize
 \begin{center}
-{\LARGE \textbf{Research Statement}}\\[0.35em]
-{\large Yoshitaka Inoue}\\[0.25em]
-\href{https://inoue0426.github.io/}{inoue0426.github.io}\\[0.25em]
-{\small Last updated: November 2026}
+{\large\bfseries
+When Do Cellular Drug Responses Transfer to Patients?
+\par}
+{\normalsize
+Identifiability and Representation Learning from Single-Cell Perturbation Data
+\par}
 \end{center}
 
-\vspace{0.4em}
+\vspace{-10pt}
+{\raggedleft
+\textbf{Yoshitaka Inoue} \\ 
+PhD Candidate, University of Minnesota \\
+Predoctoral Fellow, NIH\par}
 
-\section*{From predictive biological modeling to mechanism-guided therapeutic discovery}
+\vspace{-25pt}
+\subsection*{Research vision}
+\vspace{-10pt}
 
-\emph{Why does the same intervention produce different biological responses, and under what conditions can we predict, explain, and ultimately change those responses?} This question motivates my research at the intersection of machine learning and computational biology. I develop predictive models of biological interventions, but prediction alone is not my end goal. I want to discover the molecular and cellular mechanisms that determine treatment response, distinguish what is shared across biological contexts from what depends on a specific context, and use that understanding to guide therapeutic design.
+Single-cell perturbation experiments measure how drugs change cellular states. Machine learning models can accurately predict post-treatment gene expression distributions~\cite{genesis}. However, two models may predict the same distribution but disagree on how individual cells respond. For example, the same observed distributions could reflect moderate suppression of DNA replication in many cells or strong suppression in a few.
 
-Two methodological challenges are central to this goal. \textbf{Identifiability} asks which mechanistic conclusions are supported by the available observations and interventions, and what additional assumptions or experiments would be necessary to distinguish competing explanations. \textbf{Transferability} asks when a mechanism or intervention effect established in one system remains valid in another---across cell types, tumor microenvironments, experimental models, and patients. These are complementary questions: a plausible representation is not necessarily an identified mechanism, and a mechanism supported in one setting is not automatically portable to another.
+My central hypothesis is that drug responses that are \textbf{identifiable from perturbation data and consistently represented across ML models} are more likely to transfer to patients. I plan to develop representation learning methods that prioritize these responses and use pretreatment tumor data to predict when transfer is reliable. I will test whether the predicted molecular responses are observed during treatment and whether incorporating them improves clinical outcome prediction.
 
-I begin with cancer drug response and the tumor microenvironment because they offer clinically consequential instances of these questions. Responses depend not only on drug targets and intracellular pathways, but also on cell states, neighboring cells, tissue organization, and prior treatment history. I aim to combine molecular and spatial measurements with perturbation data to generate testable mechanistic hypotheses. Experimental collaborators are essential to distinguishing model-derived associations from causal effects.
+\vspace{-15pt}
+\subsection*{Research to date}
+\vspace{-15pt}
 
-\section*{Research foundations: structure, evidence, and treatment-induced change}
+\noindent
+\begin{minipage}[t]{0.58\textwidth}
+\vspace{0pt}
 
-My previous work has approached therapeutic prediction through complementary efforts in single-cell representation learning, graph-based response modeling, pharmacogenomic resources, and evidence integration. In \textbf{BiGCN}, I explored cell--gene relationships through bi-graph convolution for single-cell transcriptome imputation \citep{inoue2024bigcn}. I then investigated interpretable drug-response prediction with \textbf{GraphPINE}, using graph importance propagation to examine response-associated signals \citep{inoue2025graphpine}. In \textbf{drGT}, I modeled drug--gene--cell relationships with a heterogeneous graph to predict drug response and identify response-associated genes and pathways \citep{inoue2026drgt}. Together, these efforts showed how biological structure can organize predictive representations, while also underscoring that attribution is not itself a causal explanation.
+\textbf{Does learning drug responses in cell lines improve patient response prediction?}
+I developed PerturbRx~\cite{perturbrx} to transfer drug- and dose-dependent responses learned from Tahoe-100M~\cite{tahoe} to patients. In 25 of 27 cohorts, predicted transcriptional changes better matched observed changes than the average response of other patients receiving the same drug. However, freezing the transition network at random initialization reduced patient outcome prediction AUROC only from 0.726 to 0.715 (Fig.~1A). This suggests that accuracy alone cannot establish whether a model has learned biologically meaningful drug responses, a concern also raised in genetic perturbation studies~\cite{systema}.
 
-I also contributed to \textbf{CellMinerCDB v2.2}, a cross-database resource for exploring pharmacogenomic relationships in patient-derived cancer cell lines \citep{elloumi2026cellminercdb}. Work on data resources complements modeling by making it possible to examine how measured drug responses and molecular features vary across experimental collections; it also reinforces the need to account for differences in assay and biological context when evaluating transfer.
+\vspace{3pt}
 
-In \textbf{DrugAgent}, I integrated machine-learning predictions, knowledge-graph relationships, and biomedical literature to assess drug--target interactions when evidence is incomplete or conflicting \citep{inoue2026drugagent}. The project led me to ask not merely whether different sources agree, but which source is reliable for a particular biological question and when missing evidence should prevent a confident conclusion.
+\textbf{Do latent features correspond across independently trained models?} The results from PerturbRx led me to examine how drug-induced changes are represented in latent space. 
 
-In \textbf{PerturbRx}, we modeled drug- and dose-conditioned latent changes from single-cell perturbation data and examined whether those changes could inform drug-response prediction from pretreatment patient profiles \citep{inoue2026perturbrx}. This made the \emph{response to intervention}, rather than a static drug or cell embedding alone, an object of learning. It also exposed an important limitation: a transition learned from unpaired cell populations need not identify the trajectory of any individual cell, and predictive usefulness does not establish that the inferred transition captures a patient-specific causal treatment effect. In particular, predicting an endpoint distribution is not the same as identifying the underlying state-transition process. The contribution of learned transitions must therefore be tested against simple drug-level and patient--drug baselines, not assumed from aggregate prediction accuracy. This distinction motivates a next step: combining intervention-conditioned prediction with measurements that provide directional, temporal, or lineage information.
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.40\textwidth}
+\vspace{0pt}
+\centering
+\includegraphics[width=\linewidth]{ewsf_three_findings_compact.pdf}
+\par
+{\small\textbf{Figure 1.} Preliminary results.\par}
+\end{minipage}
 
-I have also examined the broader drug-discovery pipeline in a review of artificial intelligence from target identification through clinical trials \citep{inoue2026aidrugdiscovery}. This perspective helps connect method development to the evidence and validation demands at different stages of therapeutic discovery.
+\par
 
-Together, these projects motivate a progression from \textbf{predicting responses} to \textbf{discovering and validating mechanisms} and, ultimately, to \textbf{designing better interventions}. The following directions are parts of one research program rather than disconnected applications of machine learning.
+\noindent
+I trained separate sparse autoencoders on scFoundation~\cite{scfoundation} embeddings of untreated and drug-treated cells. I applied both encoders to the same untreated cells to compare their representations. Individual features in one encoder were better predicted by combining multiple features from the other than by matching features one-to-one (Fig.~1B). The two encoders may therefore capture similar information in different ways.
 
-\section*{Direction 1: Mechanism-aware modeling of biological interventions}
+\vspace{1.5pt}
 
-The first direction asks how drugs and genetic perturbations change biological state, and which features of that change are mechanistically meaningful. Perturbation atlases such as Tahoe-100M and representations such as scFoundation provide a starting point \citep{zhang2025tahoe,hao2024scfoundation}. Existing approaches have demonstrated latent perturbation arithmetic, factorized responses, and neural transport \citep{lotfollahi2019scgen,lotfollahi2023cpa,bunne2023cellot}. My interest is in moving beyond unconstrained latent shifts toward representations that connect interventions to their molecular targets, regulatory pathways, and context-dependent downstream consequences.
+\noindent\textbf{Do cell lines with similar pretreatment gene expression respond similarly to drugs?} Using responses from the five most similar cell lines increased MSE by 14.8\% over drug-mean predictions (Fig.~1C). This motivated me to develop drug-specific similarity metrics to guide transfer across cell lines and patients.
 
-I plan to integrate drug--target knowledge with genetic perturbation data, where the intended intervention target is more clearly specified. Such data can constrain candidate regulatory mechanisms, though they do not by themselves resolve every causal ambiguity. I will evaluate predictions under held-out drugs, cell types, biological contexts, and combinations, explicitly comparing mechanistic models with simpler baselines. Over time, I want to extend one-step state changes to dose-, time-, and sequence-dependent dynamics, including treatment adaptation and resistance. RNA velocity can provide local directional information about transcriptional change, while vector-field models can represent how those directions vary across a cellular state space \citep{lamanno2018velocity,qiu2022dynamo}. I am interested in using these ideas as constraints and observables for intervention-conditioned dynamics, rather than treating a velocity field as a complete causal model. Stochastic cellular dynamics will be important because cells with similar measured states may diverge under the same intervention, and because uncertainty in the drift and diffusion of a learned process should be propagated into predictions.
+Based on these findings, I propose three research aims (Fig.~2).
 
-Temporal perturbation measurements, metabolic labeling, and lineage information can help distinguish a model that matches before-and-after distributions from one that captures plausible trajectories. These data would also provide a way to test whether a learned vector field remains stable under perturbations, doses, and biological contexts that were not represented during training.
+{\centering
+\includegraphics[width=\linewidth]{drug_dynamics_revised.pdf}\par}
+\vspace{-3pt}
+\noindent\textbf{Figure 2.} Proposed framework. Identifiability, representation learning, and selective transfer to patients.\par
 
-The scientific deliverable is not just an intervention operator with improved predictive accuracy. It is a set of experimentally testable explanations for \emph{why} an intervention works in one setting and fails in another.
+\subsection*{Proposed research}
+\vspace{-8pt}
 
-\section*{Direction 2: Context-dependent mechanisms across molecular and spatial scales}
+\textbf{Aim 1. Identifiability: which drug responses can we identify from single-cell data?} \textit{Hypothesis:} Additional measurements of cellular dynamics can narrow the range of individual drug responses consistent with the observed distributions.
 
-The second direction asks which biological conditions enable or alter an intervention's effect. A drug may require expression of its target, an active downstream pathway, or the absence of a resistance mechanism. In a tumor, the relevant conditions may also involve immune and stromal cells, cell--cell communication, extracellular organization, and spatial neighborhoods. Dissociated molecular profiles alone may not capture these relationships.
+\vspace{1.5pt}
 
-I aim to develop context-aware representations that integrate molecular states, drug--target interactions, cell--cell communication, and spatial tumor-microenvironment information. A central objective is to distinguish \emph{shared mechanisms} from \emph{context-specific mechanisms}---and, more importantly, determine the biological conditions under which the former become the latter. I will test whether candidate pathways and interactions remain associated with response across cancer types and patients, then prioritize selected hypotheses for perturbational validation with experimental collaborators. Observational spatial associations will be treated as hypotheses, not causal evidence by themselves.
+Single-cell perturbation experiments typically measure control and drug-treated cells separately. Comparing their gene expression distributions reveals population-level changes. However, identical distributions can arise when no cells respond or when some cells increase gene expression while others decrease it. This makes it difficult to determine how many cells respond to treatment and to what extent.
 
-Matched molecular profiles, perturbation screens, organoid or other preclinical systems, and patient cohorts provide complementary opportunities to study these questions. The intended outcome is a mechanistic understanding of treatment sensitivity and resistance that is grounded in biological context rather than only in similarity between high-dimensional embeddings.
+\vspace{1.5pt}
 
-\section*{Direction 3: Identifiability, transferability, and reliable biological inference}
+Building on partial identification of treatment effects~\cite{fan2010} and identification bounds for cellular trajectories~\cite{wang2026}, I plan to use optimal transport to estimate the range of possible drug responses. Each drug response $g(x,y)$ is a function of a control state $x$ and a treated state $y$. I will compute its minimum and maximum expected values across all couplings consistent with the observed distributions. These values define an identification interval $[L_g,U_g]$. Once cells are grouped by biological state, linear programming yields these bounds.
 
-Even a biologically plausible model can fail if the data do not distinguish among possible mechanisms, or if the mechanism changes in the target context. I want to study identifiability and transferability with equal emphasis, while keeping their evaluation separate.
+\vspace{1.5pt}
 
-For \textbf{identifiability}, I will ask which conclusions can be supported by unpaired, cross-sectional, longitudinal, or intervention measurements. When multiple explanations fit the same observations, a useful model should report that ambiguity and indicate which additional measurements or perturbations could discriminate between them \citep{pearl2009causality}. Time-course, RNA velocity, metabolic-labeling, and lineage-tracing data offer complementary constraints: they can reveal direction, persistence, branching, and ancestry, but each is an imperfect measurement of cellular dynamics. I will therefore study how these signals should be combined and how their assumptions affect the conclusions. Causal identification will still depend on explicit assumptions and experimental design.
+In my work at NCI, we found that SLFN11 expression varies across clonal cancer cells and correlates with replication-related transcriptional programs~\cite{taniyama}. Given this variation, one question is whether DNA-targeting drugs suppress replication in most cells or only in a small subset. I will estimate bounds on the fraction of cells in which DNA replication could be suppressed by more than a given threshold.
 
-For \textbf{transferability}, I will ask which drug-specific and context-specific conditions predict success across cell lines, organoids, xenografts, and patient tumors. This is related to the causal transportability problem: conclusions learned in one environment require explicit assumptions about how mechanisms differ before they can be applied in another \citep{bareinboim2016datafusion}. A central test will be \emph{unseen intervention generalization}: can a model predict the response to a drug, genetic perturbation, dose, or treatment sequence that was not observed during training, while making clear which aspects of the prediction are extrapolation? I will use strict context and intervention holdouts, as in prior work on single-cell perturbation generalization \citep{lotfollahi2023cpa,bunne2023cellot}, compare against technical and data-quality covariates, and assess whether identified pathways or molecular dependencies explain failure better than global expression similarity. Failure to transfer is itself informative when it reveals a missing target, pathway, interaction, or state.
+\vspace{1.5pt}
 
-Finally, I will extend lessons from DrugAgent to evidence-aware scientific systems \citep{inoue2026drugagent}. An agent proposing a mechanism or intervention should distinguish conflicting evidence from missing evidence, assess its source-specific reliability, and abstain or propose a discriminating experiment when existing support is inadequate. Such systems would assist biological discovery rather than substitute for experimental validation.
+My analysis begins with control and drug-treated cells from Tahoe-100M and sci-Plex~\cite{sciplex}. Relative cell-line abundance in Tahoe-100M can help assess how differences in proliferation and survival affect these bounds.
 
-\section*{Five-year goal: establish an independent computational discovery program}
+\vspace{1.5pt}
 
-Over the next five years, I aim to establish a coherent research program centered on \textbf{mechanism-aware prediction of cancer treatment response}. The initial biological focus will be pan-cancer drug response and tumor microenvironments, with three connected efforts: modeling treatment-induced changes with mechanistic and dynamical constraints; representing molecular, cellular, and spatial contexts; and testing identifiability and transfer across biological systems, including generalization to unseen interventions.
+MIX-Seq~\cite{mixseq} measures drug responses at multiple time points. I want to test whether these measurements, combined with biological constraints on cell-state transitions, narrow the bounds. I will also examine how much metabolic labeling in sci-fate~\cite{scifate} and clonal lineage tracing in Watermelon~\cite{oren2021} narrow these intervals.
 
-I want this program to produce both reusable computational approaches and experimentally supported discoveries about response and resistance. My own primary expertise will remain in machine learning, representation learning, and computational mechanism discovery. I will build sustained collaborations with experimental cancer biologists to validate high-priority hypotheses, refine models using new evidence, and define the next biological questions. Specific model architectures and datasets should follow those questions rather than predetermine them.
+\vspace{1.5pt}
 
-\section*{Ten-year vision: from mechanism discovery to therapeutic design}
+I plan to validate these bounds using semi-synthetic data with known drug responses. My goal is to determine which drug responses can be identified from existing data and which require additional measurements.
 
-My longer-term vision is to lead an \textbf{interdisciplinary research program} that connects machine learning, computational biology, experimental cancer biology, and therapeutic discovery. I want the program to be known not only for predicting responses, but for revealing causal molecular mechanisms, explaining when those mechanisms are conserved or context-dependent, and translating that understanding into interventions that can be tested.
+\vspace{1.5pt}
+\textbf{Aim 2. Representation: how should we represent drug responses?}
+\textit{Hypothesis:} Responses with narrower identification intervals are more consistently represented across models and datasets.
 
-This includes two complementary therapeutic aims: \textbf{optimizing existing treatments} through mechanistically informed patient selection, combination strategies, or treatment sequences, and \textbf{proposing new targets or interventions} when current therapies fail. In both cases, computational predictions would generate hypotheses, experimental collaborators would test their causal and therapeutic relevance, and the results would inform the next generation of models. As the program matures, its underlying questions about context, dynamics, identifiability, and transfer may extend beyond cancer.
+\vspace{1.5pt}
 
-The kind of scientist I hope to become is a computational biologist who develops new modeling approaches when biological questions demand them, uses those approaches to discover mechanisms rather than merely improve benchmarks, and brings together specialists across disciplines to turn mechanistic insight into better therapeutic hypotheses.
+In my preliminary analysis, I compared the representations learned by PerturbRx and CellGemma~\cite{cellgemma}, a perturbation foundation model. Despite architectural differences, their representations were similar on TCGA, with a linear centered kernel alignment (CKA) of 0.77. After regressing out patient embeddings and drug identities from both representations, CKA dropped to 0.37. This suggests that shared inputs may explain part of the similarity between the two models.
 
-\begingroup
-\footnotesize
-\renewcommand{\bibsection}{\section*{\footnotesize References}}
-\bibliographystyle{unsrtnat}
-\bibliography{references}
-\endgroup
+\vspace{1.5pt}
 
+I plan to compare models independently trained on Tahoe-100M and sci-Plex under matched experimental conditions. Using the same pathway-level measures, I will examine whether these models agree on how drug responses vary across cells. One example is DNA replication in response to DNA-targeting drugs. The main question is whether narrower identification intervals predict greater agreement across models, even for responses of similar strength and reproducibility across experiments.
+
+\vspace{1.5pt}
+
+My next goal is to develop representations that separate three components of drug responses: shared drug- and dose-dependent effects, cell-line-specific deviations, and cell-to-cell variation within each cell line. The first two can be estimated from population-level responses relative to a common reference. The identification intervals from Aim~1 constrain the third. During training, I will supplement the prediction loss with a penalty for disagreement across models in predicted response heterogeneity, giving greater weight to responses with narrower scale-normalized intervals.
+
+\vspace{1.5pt}
+
+Using held-out data, I plan to assess whether these representations preserve pathway responses, dose dependence, and similarities between drugs with shared mechanisms. I will compare their performance against unconstrained alignment and training without identification intervals. 
+
+\textbf{Aim 3. Transfer: when do cellular drug responses transfer to patients?} \textit{Hypothesis:} Accounting for patient-specific differences improves prediction over the average drug response when cellular responses are well identified and consistently represented across models.
+
+\vspace{1pt}
+
+Drug responses learned from cell lines may not generalize to patients because of differences in molecular profiles and the tumor microenvironment~\cite{celligner}. Using paired pre- and on-treatment profiles, I want to know which molecular responses are preserved and how they vary with tumor characteristics. For example, do DNA-targeting drugs suppress replication more strongly in tumors with higher pretreatment cell-cycle activity? A separate question is whether learning these responses improves clinical outcome prediction.
+
+\vspace{1pt}
+
+My preliminary results show that predictions based on similar cell lines can be less accurate than the average drug response (Fig.~1C). However, individual predictions may be more valuable when drug responses vary substantially across patients. I want to understand how much of this variation pretreatment tumor profiles can predict and whether learning cellular drug responses improves these predictions.
+
+\vspace{1pt}
+
+To determine when patient-specific molecular predictions outperform the drug mean, I will examine three factors: identification interval widths (Aim~1), response consistency (Aim~2), and drug-specific similarities learned from pretreatment profiles. When the average is expected to be more accurate, the model adjusts individual predictions toward it. I plan to calibrate this decision rule on held-out cell lines and evaluate it in independent patient cohorts without further calibration.
+
+\vspace{1pt}
+
+OncoResponse, a database I curated covering 15,998 patients across 180 cohorts, provides the data for patient-level validation. Paired pre- and on-treatment RNA-seq data from 826 patients across 47 cohorts allow me to assess molecular transferability. Pretreatment RNA-seq and clinical outcomes from 3,902 patients across 59 cohorts enable evaluation of clinical outcome prediction. To test whether learning cell-to-cell variation improves molecular response prediction in bulk tumors, I will compare models trained on single-cell responses, matched pseudobulk responses, and drug sensitivity.
+
+\vspace{1pt}
+
+\textbf{Risks and alternatives.} If identification intervals remain wide, I will group similar cell states or examine responses at the pathway level. Experimental reproducibility offers an alternative basis for weighting responses if interval width does not predict model agreement. Aim 3 can proceed using PerturbRx even if representations from Aim 2 do not improve prediction. Even without gains in clinical outcome prediction, paired profiles allow me to assess which molecular responses are preserved in patients.
+
+\vspace{1pt}
+
+\textbf{Long-term vision.} My long-term goal is to develop computational models that reliably predict patient responses from cellular perturbation data. I hope to use these models to prioritize drug candidates, identify patients likely to benefit from treatment, and guide clinical trial design.
+
+\vspace{3pt}
+
+{\noindent\textbf{References.}
+\refitem{genesis}Conci R et al. \emph{bioRxiv}:2026.10.30.763081 (2026).
+\refitem{perturbrx}Inoue Y et al. \emph{arXiv}:2608.21349 (2026).
+\refitem{tahoe}Zhang J et al. \emph{Cell} 189:5945--5961.e8 (2026).
+\refitem{systema}Viñas Torné R et al. \emph{Nat Biotechnol} 44:1050--1059 (2026).
+\refitem{scfoundation}Hao M et al. \emph{Nat Methods} 21:1481--1491 (2024).
+\refitem{fan2010}Fan Y, Park SS. \emph{Econometric Theory} 26:931--951 (2010).
+\refitem{wang2026}Wang B. \emph{SSRN}:7368638 (2026).
+\refitem{taniyama}Taniyama D et al. \emph{bioRxiv}:2026.10.01.755884 (2026).
+\refitem{sciplex}Srivatsan SR et al. \emph{Science} 367:45--51 (2020).
+\refitem{mixseq}McFarland JM et al. \emph{Nat Commun} 11:4296 (2020).
+\refitem{scifate}Cao J et al. \emph{Nat Biotechnol} 38:980--988 (2020).
+\refitem{oren2021}Oren Y et al. \emph{Nature} 596:576--582 (2021).
+\refitem{cellgemma}Wang E et al. \emph{Technical Report, Google DeepMind} (2026).
+\refitem{celligner}Warren A et al. \emph{Nat Commun} 12:22 (2021).
+\par}
 \end{document}

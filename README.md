@@ -1,40 +1,35 @@
 # Research Statement
 
-[![Build and publish](https://github.com/inoue0426/research_statement/actions/workflows/publish.yml/badge.svg)](https://github.com/inoue0426/research_statement/actions/workflows/publish.yml)
+[![Build Research Statement](https://github.com/inoue0426/research_statement/actions/workflows/build-pdf.yml/badge.svg)](https://github.com/inoue0426/research_statement/actions/workflows/build-pdf.yml)
 
 Public research statement for **Yoshitaka Inoue**.
 
 ## Research vision
 
-**From predictive biological modeling to mechanism-guided therapeutic discovery.**
+**When Do Cellular Drug Responses Transfer to Patients?**
 
-I develop computational methods to predict biological responses, discover causal mechanisms underlying treatment sensitivity and resistance, understand when those mechanisms are shared or context-dependent, and use the resulting insights to guide therapeutic intervention design.
+*Identifiability and Representation Learning from Single-Cell Perturbation Data*
 
-**Identifiability** (what mechanisms can be supported by the available data and experiments) and **transferability** (when mechanisms remain valid across contexts) are equally important to this program. The initial biological focus is pan-cancer drug response and tumor microenvironments.
+My central hypothesis is that drug responses that are identifiable from perturbation data and consistently represented across machine learning models are more likely to transfer to patients. I aim to develop representation learning methods that prioritize these responses and predict when transfer is reliable from pretreatment tumor profiles.
 
-**Last updated: November 2026**
+**Last updated: December 2026**
 
 Published version: <https://inoue0426.github.io/research_statement/>
 
-## Research directions
+## Research aims
 
-1. **Mechanism-aware intervention modeling** — connecting drugs and genetic perturbations to targets, regulatory pathways, and treatment-induced cellular changes.
-2. **Context-aware mechanism discovery** — combining molecular states, cell–cell communication, and spatial tumor-microenvironment information to distinguish shared and context-specific mechanisms.
-3. **Identifiability, transferability, and reliable inference** — evaluating mechanistic ambiguity, cross-context validity, and evidence-supported predictions, including when to defer or request more data.
+1. **Identifiability:** Determine which cellular drug responses can be identified from unpaired perturbation data and how additional dynamic measurements narrow identification intervals.
+2. **Representation:** Learn response representations that are consistent across models and datasets, using identification intervals to constrain predicted response heterogeneity.
+3. **Transfer:** Determine when cellular drug responses transfer to patients and when individual predictions should be adjusted toward the average drug response.
 
-## Five-year and ten-year goals
-
-- **Five years:** Establish an independent computational research program in mechanism-aware cancer drug-response modeling and experimentally validated mechanism discovery, with sustained experimental collaborations.
-- **Ten years:** Lead a large interdisciplinary research program spanning machine learning, computational biology, experimental cancer biology, and therapeutic discovery. Connect predictive modeling and causal validation to both optimization of existing therapies and discovery of novel therapeutic interventions.
-
-These are future research aims, not claims of completed causal discoveries or validated therapies.
+My long-term goal is to develop computational models that reliably predict patient responses from cellular perturbation data and use them to prioritize drug candidates, identify patients likely to benefit from treatment, and guide clinical trial design.
 
 ## Selected work
 
 ### PerturbRx
 **PerturbRx: Learning Treatment-Conditioned Latent Transitions for Patient Drug Response Prediction**
 
-Models treatment- and dose-conditioned latent changes from single-cell perturbation data and evaluates their use for patient-level treatment-response prediction. The program's next step is to test their added value against simple baselines and study which mechanistic conclusions can actually be identified and transferred.
+Models treatment- and dose-conditioned latent changes from single-cell perturbation data and evaluates their use for patient-level treatment-response prediction. The program studies which treatment-induced responses can be identified from perturbation data, represented consistently across models, and transferred to patients.
 
 - [Preprint](https://arxiv.org/abs/2608.21349)
 
@@ -67,17 +62,15 @@ These publications complement the selected projects above; PerturbRx is already 
 
 The statement is written in LaTeX:
 
-- `main.tex` — research statement
-- `references.bib` — bibliography
-- `main.pdf` — generated PDF (may lag behind the source until the build workflow runs)
+- `main.tex` — research statement, including references
+- `ewsf_three_findings_compact.pdf` — preliminary results
+- `drug_dynamics_revised.pdf` — proposed research framework
+- `main.pdf` — generated PDF (updated by the build workflow)
 
 To build locally:
 
 ```bash
-pdflatex main.tex
-bibtex main
-pdflatex main.tex
-pdflatex main.tex
+latexmk -pdf main.tex
 ```
 
 More about my research: [inoue0426.github.io](https://inoue0426.github.io/).
